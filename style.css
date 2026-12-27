@@ -1,0 +1,22 @@
+html, body { margin: 0; height: 100%; overflow: hidden; font: 14px system-ui; }
+canvas { width: 100%; height: 100%; display: block; background: #eef1f8; touch-action: none; }
+menu {
+  position: fixed; bottom: 16px; left: 50%; translate: -50% 0;
+  display: flex; gap: 8px; align-items: center; margin: 0; padding: 8px;
+  list-style: none; background: white; color: #1c2140; border-radius: 8px;
+  border: 2px solid #5b3df5; flex-wrap: wrap; width: max-content; max-width: 95%;
+}
+dialog { width: min(700px, 90vw); }
+iframe, textarea { width: 100%; height: 30vh; }
+aside { position: fixed; top: 8px; right: 8px; width: 170px; max-height: 50vh; overflow: auto; padding: 8px; background: white; color: #1c2140; border: 1px solid #c9d0e4; }
+aside ul { list-style: none; padding: 0; }
+aside li button { width: 100%; text-align: left; }
+[aria-pressed="true"] { background: #b9a8ff; }
+.cursor { position: fixed; top: 0; left: 0; pointer-events: none; color: #c2185b; font-weight: bold; white-space: nowrap; }
+dialog { position: fixed; inset: 8px auto auto 8px; margin: 0; width: min(440px, 45vw); max-height: 75vh; z-index: 5; }
+.hidden { position: absolute; left: -9999px; }
+.help { position: fixed; top: 8px; left: 50%; translate: -50% 0; margin: 0; padding: 4px 8px; background: white; color: #1c2140; pointer-events: none; white-space: nowrap; }
+:focus-visible { outline: 3px solid #ff6a00; }
+#context:popover-open { position: fixed; inset: auto; margin: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px; }
+#board { position: relative; background: transparent; }
+#surface { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: transparent; }

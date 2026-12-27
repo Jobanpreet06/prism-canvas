@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism Canvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="board" aria-label="Design canvas"></canvas>
+  <menu role="toolbar" aria-label="Tools">
+    <li><button id="starter">Load Starter Workspace</button></li>
+    <li><button id="crash">Test crash recovery</button></li>
+    <li><button id="stress">Add 1,000 shapes</button></li>
+    <li><button id="second">Open in second tab</button></li>
+    <li><button data-add="frame">Frame (F)</button></li>
+    <li><button data-add="rect">Rectangle (R)</button></li>
+    <li><button data-add="ellipse">Ellipse (O)</button></li>
+    <li><button data-add="text">Text (T)</button></li>
+    <li><button data-add="arrow">Arrow (A)</button></li>
+    <li><input id="label" aria-label="Text of selected box" placeholder="Edit text" disabled></li>
+    <li><button id="undo">Undo (Ctrl+Z)</button></li>
+    <li><button id="redo">Redo (Ctrl+Y)</button></li>
+    <li><select id="fill" aria-label="Colour of selected shapes">
+      <option value="primary">Primary</option>
+      <option value="secondary">Secondary</option>
+    </select></li>
+    <li><label>Primary <input type="color" id="var-primary"></label></li>
+    <li><label>Secondary <input type="color" id="var-secondary"></label></li>
+    <li><button id="save-tokens">Export tokens</button></li>
+    <li><button id="load-tokens">Import tokens</button><input type="file" id="token-file" accept=".json" hidden></li>
+    <li><input id="version-name" aria-label="Version name" placeholder="Version name"></li>
+    <li><button id="save-version">Save version</button></li>
+    <li><select id="versions" aria-label="Saved versions"></select></li>
+    <li><button id="restore">Restore</button></li>
+    <li><button id="mode" aria-pressed="false">Dark mode</button></li>
+    <li><button id="export" disabled>Export frame</button></li>
+    <li><button id="reset">Reset view (0)</button></li>
+    <li><output id="zoom">100%</output></li>
+  </menu>
+  <aside aria-label="Layers">
+    <strong>Layers</strong>
+    <button id="front">Bring to front</button>
+    <button id="back">Send to back</button>
+    <ul id="layers"></ul>
+  </aside>
+  <dialog id="output">
+    <p>Preview</p>
+    <iframe id="preview" title="Preview" sandbox></iframe>
+    <p>HTML and CSS</p>
+    <textarea id="code" readonly></textarea>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <script type="module" src="js/main.js"></script>
+  <p id="status" role="status" class="hidden"></p>
+  <p class="help">[ ] select · Arrows move · Alt+Arrows resize · Esc clear</p>
+  <div id="context" popover role="group" aria-label="Shape actions">
+    <button data-action="duplicate">Duplicate</button>
+    <button data-action="front">Bring to front</button>
+    <button data-action="back">Send to back</button>
+    <button data-action="delete">Delete</button>
+  </div>
+</body>
+</html>
